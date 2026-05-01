@@ -1,28 +1,25 @@
 <?php
 
-namespace App\Http\Requests\Admin;
+namespace App\Http\Requests\post;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Traits\ApiResponseTrait;
 use Illuminate\Contracts\Validation\Validator;
+use App\Traits\ApiResponseTrait;
 
-class AssignRoleRequest extends FormRequest
+class AddCommentRequest extends FormRequest
 {
     use ApiResponseTrait;
     public function authorize(): bool
     {
-        return true;
+        return True;
     }
 
-   
     public function rules(): array
     {
         return [
-            'user_id'   => 'required|exists:users,id',
-            'role_name' => 'required|exists:roles,name',
+            'content' => 'required|string'
         ];
-        
     }
     protected function failedValidation(Validator $validator)
     {

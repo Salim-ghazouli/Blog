@@ -22,7 +22,6 @@ class RegisterRequests extends FormRequest
     {
         return [
             'username' => 'required|string|unique:users,username',
-            'full_name' => 'sometimes|string',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
             

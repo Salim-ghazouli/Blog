@@ -23,11 +23,7 @@ class AuthService
         $data['password'] = Hash::make($data['password']);
         $user = $this->userRepository->create($data);
         $user->sendEmailVerificationNotification();
-        if ($user->role_id == 2) {
-            InstructorProfile::create(['user_id' => $user->id]);
-        } elseif ($user->role_id == 3) {
-            StudentProfile::create(['user_id' => $user->id]);
-        }
+       
 
         return [
             'user' => $user,

@@ -13,7 +13,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable, SoftDeletes,HasRoles;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes, HasRoles;
 
     protected $guard_name = 'api';
     protected $fillable = [
@@ -26,37 +26,31 @@ class User extends Authenticatable implements MustVerifyEmail
         'last_login_at',
     ];
 
-    
+
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    
+
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
         'is_active' => 'boolean',
     ];
 
-   
 
-
-    
-    public function instructorProfile()
+    public function post()
     {
-        return $this->hasOne(InstructorProfile::class);
+        return $this->hasMany(Post::class);
+    }
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
     }
 
-   
-    public function studentProfile()
+    public function isLikedBy($user)
     {
-        return $this->hasOne(StudentProfile::class);
-    }
-
-    
-    public function uploadedMedia()
-    {
-        return $this->hasMany(MediaFile::class, 'uploaded_by');
+        return $this->likes()->where('user_id', $user->id)->exists();
     }
 }
